@@ -1,4 +1,4 @@
-// Configuration
+//Configuration
 const CONFIG = {
     PASSWORD_LENGTH: 15,
     ALL_CHARACTERS: [
@@ -10,7 +10,7 @@ const CONFIG = {
     ]
 }
 
-// DOM Elements
+//DOM elements
 const DOM = {
     generateBtn: document.getElementById("generate-btn"),
     firstPass: document.getElementById("firstPass"),
@@ -32,7 +32,7 @@ const PasswordGenerator = {
         this.generate()
     },
 
-    // Build alphanumeric-only character set once
+    //Build alphanumericonly password
     buildAlphanumericSet() {
         this.charsets.alphanumeric = CONFIG.ALL_CHARACTERS.filter((char) => {
             return /^[a-z0-9]$/.test(char)
@@ -50,7 +50,7 @@ const PasswordGenerator = {
         })
     },
 
-    // Get active character set based on checkbox state
+    //Get active character set based on checkbox state
     getActiveCharset() {
         return DOM.symbolCheckbox.checked ? this.charsets.all : this.charsets.alphanumeric
     },
